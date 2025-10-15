@@ -1,0 +1,55 @@
+{
+  "name": "glbkompressor",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "compress": "ts-node --esm src/compress.ts",
+    "serve": "npm run build && node dist/server.js",
+    "electron:dev": "npm run build && electron .",
+    "electron:build": "npm run build && electron-builder -c.extraMetadata.main=dist/electron/main.js",
+    "start": "npm run serve",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "build": {
+    "appId": "com.glbkompressor.app",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "public/**"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "GLB-Kompressor-${version}-Setup.${ext}"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/archiver": "^6.0.3",
+    "@types/express": "^5.0.3",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.7.2",
+    "electron": "^38.3.0",
+    "electron-builder": "^26.0.12",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.2.1",
+    "@gltf-transform/extensions": "^4.2.1",
+    "@gltf-transform/functions": "^4.2.1",
+    "archiver": "^7.0.1",
+    "draco3dgltf": "^1.5.7",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "sharp": "^0.34.4",
+    "tslib": "^2.8.1"
+  }
+}
